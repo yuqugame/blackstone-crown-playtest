@@ -2,17 +2,29 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>黑石城堡 · 失落的王冠</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-I8RNogHM.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DF5dlevg.js">
+    <script type="module" crossorigin src="./assets/index-GWVG_BGS.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rapier-CKC5f6tm.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CwPQwe8P.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D9bcSsC-.css">
   </head>
   <body>
     <canvas></canvas>
     <div id="hud"></div>
-    <main>黑石城堡　·　正在唤醒守卫…</main>
+
+    <style>
+      body { margin:0; background:#070910; color:#eee4cd }
+      #opening {position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#202538,#080a11 70%);z-index:7;font:15px/1.8 system-ui}
+      #opening strong {font:30px serif;letter-spacing:.18em;color:#edcf9f;margin-bottom:12px}
+      #opening a {display:inline-block;color:#f3d298;padding:10px;margin-top:12px}
+    </style>
+    <main><div id="opening"><strong>黑石城堡</strong><span role="status">正在载入游戏程序…</span><div><a href="?lite=1">轻量俯视版</a><a href="" onclick="location.reload();return false">重新加载</a></div></div></main>
+    <script>
+      setTimeout(function(){
+        var el=document.querySelector('#opening span');
+        if(el && el.textContent==='正在载入游戏程序…') el.textContent='程序加载较慢，请检查网络或用系统浏览器打开';
+      },15000);
+    </script>
   </body>
 </html>
